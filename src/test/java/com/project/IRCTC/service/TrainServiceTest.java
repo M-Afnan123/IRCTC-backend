@@ -41,7 +41,7 @@ public class TrainServiceTest {
                         .coaches(24)
                         .build();
 
-        when(trainRepository.findById("12345"))
+        when(trainRepository.findById(12345L))
                 .thenReturn(Optional.of(train));
 
         when(modelMapper.map(

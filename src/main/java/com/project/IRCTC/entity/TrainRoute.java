@@ -1,7 +1,6 @@
 package com.project.IRCTC.entity;
 
 import jakarta.persistence.*;
-import kotlin.internal.AccessibleLateinitPropertyLiteral;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

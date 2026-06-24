@@ -11,6 +11,7 @@ import java.util.List;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 public class Train{
 
     @Id
@@ -23,9 +24,9 @@ public class Train{
 
     private int coaches;
 
-    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "train_image_id")
-    private TrainImage trainImage;
+//    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+//    @JoinColumn(name = "train_image_id")
+//    private TrainImage trainImage;
 
     @ManyToOne
     @JoinColumn(name = "sourceStation_id")

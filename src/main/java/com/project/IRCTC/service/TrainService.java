@@ -49,19 +49,19 @@ public class TrainService {
         return modelMapper.map(trainRepository.save(trains), TrainResponseDTO.class);
     }
 
-//    public Page<TrainResponseDTO> getAllTrains(Pageable pageable){
-//        Page<Train> trainPage =  trainRepository.findAll(pageable);
-//        return trainPage.map(train ->
-//                modelMapper.map(
-//                        train,
-//                        TrainResponseDTO.class
-//                ));
-//    }
-
     public Page<TrainResponseDTO> getAllTrains(Pageable pageable){
-        Page<Train> trainpage = trainRepository.findAll(pageable);
-        return trainpage.map(train -> modelMapper.map(train, TrainResponseDTO.class));
+        Page<Train> trainPage =  trainRepository.findAll(pageable);
+        return trainPage.map(train ->
+                modelMapper.map(
+                        train,
+                        TrainResponseDTO.class
+                ));
     }
+
+//    public Page<TrainResponseDTO> getAllTrains(Pageable pageable){
+//        Page<Train> trainpage = trainRepository.findAll(pageable);
+//        return trainpage.map(train -> modelMapper.map(train, TrainResponseDTO.class));
+//    }
 
     public TrainResponseDTO getTrain(Long id){
          Train train = trainRepository.findById(id).orElseThrow(() -> new NoSuchElementException("with train id : " + id));
